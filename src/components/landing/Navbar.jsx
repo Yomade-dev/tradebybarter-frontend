@@ -13,7 +13,7 @@ export default function SiteNavbar() {
             <Nav.Link href="#how">How it works</Nav.Link>
             <Nav.Link href="#featured">Listings</Nav.Link>
             <Nav.Link href="#why">Why us</Nav.Link>
-            <Link to="/Auth" className="tb-btn tb-btn-glass ms-md-2">Log in</Link>
+            <Link to="/SplashScreen" className="tb-btn tb-btn-glass ms-md-2">Log in</Link>
             <Link to="/signup" className="tb-btn">Get started</Link>
           </Nav>
         </Navbar.Collapse>

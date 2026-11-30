@@ -3,6 +3,7 @@ import { Container, Form, Button, Alert } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../Api';
 import { clearSession } from "../utils/auth";
+import PasswordInput from '../components/PasswordInput';
 import '../css/Auth.css';
 
 const Auth = () => {
@@ -10,6 +11,7 @@ const Auth = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [failedOnce, setFailedOnce] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -29,6 +31,7 @@ const Auth = () => {
       navigate('/Home');
     } catch (err) {
       setError(err.message);
+      setFailedOnce(true);
     } finally {
       setLoading(false);
     }
@@ -37,6 +40,10 @@ const Auth = () => {
   return (
     <Container fluid className="auth-screen d-flex flex-column justify-content-center align-items-center">
       <div className="auth-card">
+        <button type="button" className="auth-back" onClick={() => navigate('/')}>
+          ← Back to home
+        </button>
+
         <h1 className="auth-title">Welcome back</h1>
 
         {error && <Alert variant="danger">{error}</Alert>}
@@ -52,15 +59,25 @@ const Auth = () => {
             />
           </Form.Group>
 
-          <Form.Group className="mb-4">
-            <Form.Control
-              type="password"
+          <Form.Group className={failedOnce ? 'mb-2' : 'mb-4'}>
+            <PasswordInput
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required
             />
           </Form.Group>
+
+          {failedOnce && (
+            <div className="forgot-row">
+              <button
+                type="button"
+                className="forgot-btn"
+                onClick={() => navigate('/forgot-password')}
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
 
           <Button type="submit" variant="" className="signin-btn w-100" disabled={loading}>
             {loading ? 'SIGNING IN...' : 'SIGN IN'}

@@ -3,6 +3,7 @@ import { Container, Form, Button, Alert } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../Api';
 import { clearSession } from "../utils/auth";
+import PasswordInput from '../components/PasswordInput';
 import '../css/Auth.css';
 
 const Signup = () => {
@@ -45,6 +46,10 @@ const Signup = () => {
   return (
     <Container fluid className="auth-screen d-flex flex-column justify-content-center align-items-center">
       <div className="auth-card">
+        <button type="button" className="auth-back" onClick={() => navigate('/')}>
+          ← Back to home
+        </button>
+
         <h1 className="auth-title">Create account</h1>
 
         {error && <Alert variant="danger">{error}</Alert>}
@@ -71,22 +76,18 @@ const Signup = () => {
           </Form.Group>
 
           <Form.Group className="mb-3">
-            <Form.Control
-              type="password"
+            <PasswordInput
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required
             />
           </Form.Group>
 
           <Form.Group className="mb-4">
-            <Form.Control
-              type="password"
+            <PasswordInput
               placeholder="Confirm password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              required
             />
           </Form.Group>
 
