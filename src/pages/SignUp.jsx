@@ -33,9 +33,8 @@ const Signup = () => {
         body: JSON.stringify({ name: fullName, email, password }),
       });
 
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
-      navigate('/Home');
+      // No token yet: the account is created after the code is confirmed
+      navigate('/verify', { state: { email: data.email } });
     } catch (err) {
       setError(err.message);
     } finally {

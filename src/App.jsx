@@ -4,6 +4,7 @@ import Landing from "./pages/Landing";
 import SplashScreen from './pages/SplashScreen';
 import Auth from './pages/Auth';
 import Signup from './pages/SignUp';
+import VerifyOtp from './pages/VeriftOtp';
 import Profile from './pages/Profile';
 import About from './pages/About';
 import Home from './pages/Home';
@@ -23,6 +24,7 @@ function App() {
         <Route path="/SplashScreen" element={<SplashScreen />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/verify" element={<VerifyOtp />} />
         <Route path="/About" element={<About />} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/Home" element={<ProtectedRoute><Home /></ProtectedRoute>} />

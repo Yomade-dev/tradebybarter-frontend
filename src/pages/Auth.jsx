@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container, Form, Button, Alert } from 'react-bootstrap';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { apiRequest } from '../Api';
 import { clearSession } from "../utils/auth";
 import PasswordInput from '../components/PasswordInput';
@@ -13,6 +13,7 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [failedOnce, setFailedOnce] = useState(false);
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -46,6 +47,9 @@ const Auth = () => {
 
         <h1 className="auth-title">Welcome back</h1>
 
+        {state?.verified && !error && (
+          <Alert variant="success">Email verified. You can now sign in.</Alert>
+        )}
         {error && <Alert variant="danger">{error}</Alert>}
 
         <Form onSubmit={handleSubmit} className="auth-form">
