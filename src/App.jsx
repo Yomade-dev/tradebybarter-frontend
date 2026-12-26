@@ -4,7 +4,7 @@ import Landing from "./pages/Landing";
 import SplashScreen from './pages/SplashScreen';
 import Auth from './pages/Auth';
 import Signup from './pages/SignUp';
-import VerifyOtp from './pages/VeriftOtp';
+import VerifyOtp from './pages/VerifyOtp';
 import Profile from './pages/Profile';
 import About from './pages/About';
 import Home from './pages/Home';
